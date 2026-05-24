@@ -1,0 +1,211 @@
+==================================================
+ONLINE LIBRARY MANAGEMENT SYSTEM APIs
+==================================================
+
+BASE URL:
+http://localhost:8081
+
+==================================================
+1. REGISTER USER
+==================================================
+
+METHOD:
+POST
+
+URL:
+http://localhost:8081/users/register
+
+BODY (JSON):
+{
+  "name":"Sachin",
+  "email":"sachin@gmail.com",
+  "password":"123",
+  "membershipMonths":12,
+  "membershipActive":true,
+  "userType":"LOGGED_IN"
+}
+
+==================================================
+2. LOGIN USER
+==================================================
+
+METHOD:
+POST
+
+URL:
+http://localhost:8081/users/login
+
+BODY (JSON):
+{
+  "email":"sachin@gmail.com",
+  "password":"123"
+}
+
+==================================================
+3. GET ALL USERS
+==================================================
+
+METHOD:
+GET
+
+URL:
+http://localhost:8081/users
+
+==================================================
+4. ADD BOOK
+==================================================
+
+METHOD:
+POST
+
+URL:
+http://localhost:8081/books
+
+BODY (JSON):
+{
+  "name":"Spring Boot",
+  "author":"Java Author",
+  "category":"Programming"
+}
+
+==================================================
+5. GET ALL BOOKS
+==================================================
+
+METHOD:
+GET
+
+URL:
+http://localhost:8081/books
+
+==================================================
+6. GET BOOKS BY CATEGORY
+==================================================
+
+METHOD:
+GET
+
+URL:
+http://localhost:8081/books/category/Programming
+
+==================================================
+7. GET BOOKS BY AUTHOR
+==================================================
+
+METHOD:
+GET
+
+URL:
+http://localhost:8081/books/author/Java Author
+
+==================================================
+8. GET BOOKS BY STATUS
+==================================================
+
+METHOD:
+GET
+
+URL:
+http://localhost:8081/books/status/AVAILABLE
+
+==================================================
+9. SEARCH BOOK BY NAME
+==================================================
+
+METHOD:
+GET
+
+URL:
+http://localhost:8081/books/name/Spring
+
+==================================================
+10. ISSUE BOOK
+==================================================
+
+METHOD:
+POST
+
+URL:
+http://localhost:8081/transactions/issue?userId=1&bookId=1&days=7
+
+DESCRIPTION:
+- Checks user membership
+- Checks book availability
+- Updates book status
+- Saves transaction
+
+==================================================
+11. RETURN BOOK
+==================================================
+
+METHOD:
+POST
+
+URL:
+http://localhost:8081/transactions/return?bookId=1
+
+DESCRIPTION:
+- Updates book status to AVAILABLE
+- Updates transaction return status
+
+==================================================
+12. USER BOOK HISTORY
+==================================================
+
+METHOD:
+GET
+
+URL:
+http://localhost:8081/transactions/user/1
+
+DESCRIPTION:
+- Shows previous books
+- Shows current active book
+
+==================================================
+13. CATEGORY REPORT API
+==================================================
+
+METHOD:
+GET
+
+URL:
+http://localhost:8081/transactions/report/categories
+
+DESCRIPTION:
+- Shows most read book categories
+- Returns category percentage report
+
+SAMPLE RESPONSE:
+{
+   "Programming":60.0,
+   "Science":30.0,
+   "History":10.0
+}
+
+==================================================
+TECHNOLOGIES USED
+==================================================
+
+- Java
+- Spring Boot
+- Spring Data JPA
+- Hibernate
+- MySQL
+- Maven
+- REST APIs
+
+==================================================
+FEATURES IMPLEMENTED
+==================================================
+
+- User Registration
+- User Login
+- Membership Validation
+- Book Management
+- Issue/Return Book
+- Transaction History
+- Category Reporting
+- Book Availability Check
+
+==================================================
